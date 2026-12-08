@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NGARi — AI you own. Sovereign compute, signed.</title>
+<title>NGARi â€” AI you own. Sovereign compute, signed.</title>
 <meta name="description" content="NGARi sells as property what the cloud rents: a box that runs your models on your own power, an address that belongs to you at name@ngari.ai, and an OS that signs what the machine did. Claim a name free.">
 <meta name="theme-color" content="#05070c">
 <meta name="color-scheme" content="dark">
@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NGARi">
 <meta property="og:url" content="https://ngari.tech/">
-<meta property="og:title" content="NGARi — AI you own.">
-<meta property="og:description" content="A box that runs your models on your own power. An address that is yours. An OS that signs what the machine did — and lets you verify it in the browser.">
+<meta property="og:title" content="NGARi â€” AI you own.">
+<meta property="og:description" content="A box that runs your models on your own power. An address that is yours. An OS that signs what the machine did â€” and lets you verify it in the browser.">
 <meta property="og:image" content="https://ngari.tech/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NGARi — AI you own.">
+<meta name="twitter:title" content="NGARi â€” AI you own.">
 <meta name="twitter:description" content="Sovereign compute: identity, box, OS. Signed artefacts, verifiable receipts.">
 <meta name="twitter:image" content="https://ngari.tech/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -37,6 +37,7 @@
     --r:16px;
   }
   *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
@@ -164,6 +165,67 @@
   .copyline{margin-top:12px;font-size:11.5px;color:rgba(233,237,246,.30);letter-spacing:.005em}
   .note{margin-top:18px;font-size:11.5px;color:rgba(233,237,246,.24);font-family:var(--mono)}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.btn:hover,.card:hover{transform:none}}
+  /* ---------- live demo ---------- */
+  .demo-shell{margin-top:34px;border:1px solid var(--line-2);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+    box-shadow:0 40px 90px -60px rgba(0,0,0,.9);overflow:hidden}
+  .claim-card{padding:clamp(22px,3.2vw,36px)}
+  .claim-label{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--fg-40);margin-bottom:12px}
+  .claim-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .claim-field{flex:1 1 300px;display:flex;align-items:center;gap:2px;padding:0 16px;height:58px;
+    border:1px solid var(--line-2);border-radius:14px;background:rgba(0,0,0,.38);
+    transition:border-color .15s ease,box-shadow .15s ease}
+  .claim-field:focus-within{border-color:rgba(111,155,255,.62);box-shadow:0 0 0 4px var(--accent-soft)}
+  .claim-field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:17px}
+  .claim-field input::placeholder{color:rgba(233,237,246,.28)}
+  .claim-field .suffix{font-family:var(--mono);font-size:15px;color:var(--fg-40);white-space:nowrap}
+  .claim-status{margin-top:10px;font-size:12.5px;min-height:19px;color:var(--fg-40);font-family:var(--mono)}
+  .claim-status.ok{color:var(--green)}
+  .claim-status.no{color:var(--amber)}
+  .email-row{margin-top:16px}
+  .email-row input{width:100%;height:52px;padding:0 16px;border:1px solid var(--line);border-radius:12px;
+    background:rgba(0,0,0,.32);color:var(--fg);font:inherit;font-size:15px;outline:0}
+  .email-row input:focus{border-color:rgba(111,155,255,.55)}
+  .email-row input::placeholder{color:rgba(233,237,246,.26)}
+  .claim-card .btn{margin-top:18px}
+  .demo-fine{margin-top:14px;font-size:12px;line-height:1.5;color:var(--fg-40)}
+  .demo-fine code{font-family:var(--mono);font-size:11.5px;color:var(--fg-55)}
+
+  .chat-pane{display:flex;flex-direction:column}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.28);flex-wrap:wrap}
+  .chat-head .addr{font-family:var(--mono);font-size:13.5px;color:var(--accent);letter-spacing:-.01em}
+  .chat-head .live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--fg-40);font-family:var(--mono)}
+  .chat-head .live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(94,224,160,.95)}
+  .chat-head .link{margin-left:auto;background:none;border:0;color:var(--fg-40);font-size:12px;
+    cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+  .chat-head .link:hover{color:var(--fg)}
+  .thread{flex:1;overflow-y:auto;max-height:430px;padding:18px;display:flex;flex-direction:column;gap:13px}
+  .msg{max-width:88%;padding:12px 15px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  .msg.agent{align-self:flex-start;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+  .msg.user{align-self:flex-end;background:rgba(111,155,255,.15);border:1px solid rgba(111,155,255,.30)}
+  .msg .who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--fg-40);margin-bottom:6px}
+  .msg .rc{display:block;margin-top:9px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.09);
+    font-family:var(--mono);font-size:10px;color:rgba(94,224,160,.72);letter-spacing:.02em}
+  .msg .rc b{font-weight:400;color:rgba(94,224,160,.95)}
+  .composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.28)}
+  .composer input{flex:1;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;
+    background:rgba(0,0,0,.32);color:var(--fg);font:inherit;font-size:14.5px;outline:0}
+  .composer input:focus{border-color:rgba(111,155,255,.55)}
+  .composer button{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--accent);
+    color:var(--accent-ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;transition:background .15s}
+  .composer button:hover{background:#82a8ff}
+  .composer button:disabled{opacity:.5;cursor:not-allowed}
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--fg-40);animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+  .demo-badge{display:inline-flex;align-items:center;gap:7px;margin-left:10px;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .demo-badge .dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 9px rgba(94,224,160,.95);display:inline-block}
+
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 </style>
 </head>
@@ -173,13 +235,13 @@
   <div class="wrap hdr-in">
     <a class="brand" href="/" aria-label="NGARi home"><span class="dot" aria-hidden="true"></span>NGARi</a>
     <nav class="nav" aria-label="Main">
+      <a href="#try">Live demo</a>
       <a href="#ships">What ships</a>
       <a href="#why">Why custody</a>
-      <a href="#try">Try it</a>
       <a href="https://ngari.ai/hardware.html">Hardware</a>
       <a href="https://ngari.ai/research/frontier/paper">The paper</a>
     </nav>
-    <a class="cta-sm" href="https://ngari.ai/">Claim a name &rarr;</a>
+    <a class="cta-sm" href="#try">Claim a name &rarr;</a>
   </div>
 </header>
 
@@ -190,16 +252,16 @@
     <div class="hero-copy">
       <p class="eyebrow"><b>PRE-SEED</b> &middot; 2026 &middot; shipping</p>
       <h1 aria-label="AI you own.">AI you <span class="own">own</span><span class="fullstop" aria-hidden="true"></span></h1>
-      <p class="sub">The cloud rents you intelligence by the token. NGARi sells the <strong>artefact</strong>: a box that runs your models on your own power, an address that is yours at <strong>name@ngari.ai</strong>, and an operating system that signs what the machine did — so a stranger can check the receipt without trusting you.</p>
+      <p class="sub">The cloud rents you intelligence by the token. NGARi sells the <strong>artefact</strong>: a box that runs your models on your own power, an address that is yours at <strong>name@ngari.ai</strong>, and an operating system that signs what the machine did â€” so a stranger can check the receipt without trusting you.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="https://ngari.ai/?from=tech">Claim your name — free</a>
+        <a class="btn btn-primary" href="https://ngari.ai/?from=tech">Claim your name â€” free</a>
         <a class="btn btn-ghost" href="https://ngari.ai/hardware.html">See the hardware</a>
       </div>
       <p class="fine">No card required &middot; 20 messages a month &middot; run it on your own box when you are ready</p>
     </div>
 
     <div class="hero-side">
-      <div class="receipt" role="img" aria-label="Example signed receipt: artefact report.pdf, SHA-256 9f2c…c41a, signed 2026-12-08T11:04Z, egress 0 bytes, verdict verified in browser">
+      <div class="receipt" role="img" aria-label="Example signed receipt: artefact report.pdf, SHA-256 9f2câ€¦c41a, signed 2026-12-08T11:04Z, egress 0 bytes, verdict verified in browser">
         <div class="receipt-top"><span class="led"></span>receipt&nbsp;&middot;&nbsp;signed in place <span class="ok">verified</span></div>
         <div class="receipt-body">
           <div class="row"><span class="k">artefact</span><span class="v">report.pdf</span></div>
@@ -221,34 +283,76 @@
     </div>
   </section>
 
+  <section id="try">
+    <p class="kicker">Live demo<span class="demo-badge"><span class="dot-live"></span>running now</span></p>
+    <h2>Claim a name. Then talk to it.</h2>
+    <p class="lede">This is not a video. The name is reserved by the same identity engine that runs <strong>ngari.ai</strong> â€” different domain, same rules, same reserved-name list â€” and the reply comes from a model on our own box, not a cloud API. Every agent reply carries a SHA-256 receipt.</p>
+
+    <div class="demo-shell" id="demo">
+      <div class="claim-card" id="claim-view">
+        <p class="claim-label">Pick your name</p>
+        <div class="claim-row">
+          <div class="claim-field">
+            <input id="name-field" type="text" inputmode="text" autocomplete="off" autocapitalize="none"
+                   spellcheck="false" placeholder="yourname" maxlength="32" aria-label="Choose your name">
+            <span class="suffix" aria-hidden="true">@ngari.tech</span>
+          </div>
+        </div>
+        <p class="claim-status" id="status" role="status" aria-live="polite"></p>
+        <div class="email-row">
+          <label class="claim-label" for="email-field" style="margin-bottom:8px">Your email</label>
+          <input id="email-field" type="email" autocomplete="email" placeholder="you@yourdomain.com"
+                 aria-label="Your email address">
+        </div>
+        <button class="btn btn-primary" id="claim-btn" type="button">Claim your name â€” free</button>
+        <p class="demo-fine">No card, nothing charged. This demo sends no mail â€” the agent answers right here.
+          A real mailbox on <code>name@ngari.tech</code> switches on when the domain gets mail routing.</p>
+      </div>
+
+      <div class="chat-pane" id="chat-view" hidden>
+        <div class="chat-head">
+          <span class="addr" id="addr">â€”</span>
+          <span class="live"><i></i>agent on box</span>
+          <button class="link" id="reset" type="button">use another name</button>
+        </div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+        <form class="composer" id="composer">
+          <input id="msg-field" type="text" autocomplete="off" placeholder="Ask your agent anythingâ€¦"
+                 aria-label="Message your agent" maxlength="2000">
+          <button type="submit" id="send-btn">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section id="ships">
     <p class="kicker">What ships today</p>
     <h2>Everything below is running code.</h2>
-    <p class="lede">Not a roadmap. Each item is live and reachable from this page — a product you can claim, buy, or audit in the next five minutes.</p>
+    <p class="lede">Not a roadmap. Each item is live and reachable from this page â€” a product you can claim, buy, or audit in the next five minutes.</p>
 
     <div class="grid">
       <article class="card">
         <span class="tag">live</span>
         <h3>The ID is the door</h3>
-        <p>An address that is yours — <code>name@ngari.ai</code>, with an agent answering the inbox. Free, or $12 a year to own it outright.</p>
+        <p>An address that is yours â€” <code>name@ngari.ai</code>, with an agent answering the inbox. Free, or $12 a year to own it outright.</p>
         <p class="meta">402 reserved &middot; 17 active</p>
       </article>
       <article class="card">
         <span class="tag">live</span>
         <h3>The box</h3>
         <p>NGARi ONE and NGARi+ run the model on your power. Catalogue is live; the tool becomes property.</p>
-        <p class="meta">$449–$899 &middot; $999–$8,999</p>
+        <p class="meta">$449â€“$899 &middot; $999â€“$8,999</p>
       </article>
       <article class="card">
         <span class="tag">live</span>
         <h3>NS-BOS</h3>
-        <p>Work ledger, proposal gate, autonomy 0–4, HALT, and an effect gateway with single-use 60-second permits.</p>
+        <p>Work ledger, proposal gate, autonomy 0â€“4, HALT, and an effect gateway with single-use 60-second permits.</p>
         <p class="meta">51 tests green</p>
       </article>
       <article class="card">
         <span class="tag">live</span>
         <h3>Studio</h3>
-        <p>A capture is signed at the moment of record. The viewer re-hashes the artefact in the browser — no server to trust.</p>
+        <p>A capture is signed at the moment of record. The viewer re-hashes the artefact in the browser â€” no server to trust.</p>
         <p class="meta">signed capture &rarr; verified view</p>
       </article>
       <article class="card">
@@ -260,7 +364,7 @@
       <article class="card">
         <span class="tag">live</span>
         <h3>Sovereign camera</h3>
-        <p>A bounded 24/7 stream running on the box itself — the proof that an always-on workload can live on your metal.</p>
+        <p>A bounded 24/7 stream running on the box itself â€” the proof that an always-on workload can live on your metal.</p>
         <p class="meta">running on ngari-node-01</p>
       </article>
     </div>
@@ -269,33 +373,13 @@
   <section id="why">
     <p class="kicker">Why custody</p>
     <h2>The wall isn&rsquo;t intelligence.<br>It&rsquo;s custody.</h2>
-    <p class="lede">Cloud AI is structurally unownable: models, weights and identity live in someone else&rsquo;s account. The buyers who cannot sign that are the ones with the most to gain — hospitals, chip labs, defense, utilities, islands.</p>
+    <p class="lede">Cloud AI is structurally unownable: models, weights and identity live in someone else&rsquo;s account. The buyers who cannot sign that are the ones with the most to gain â€” hospitals, chip labs, defense, utilities, islands.</p>
     <div class="band">
       <p class="quote">Every vendor answers with a retention policy. <em>A promise is not an artefact.</em></p>
       <div class="costs">
-        <div class="cost"><div class="v">$60&ndash;80</div><div class="d">per frontier run on chip-design verification — a workload that cannot leave the building</div></div>
-        <div class="cost"><div class="v">18 mo</div><div class="d">offline on a real utility island — the grid goes down, the work must not</div></div>
-        <div class="cost"><div class="v">0 bytes</div><div class="d">a vendor will promise, in writing, in court — which is why we hand them a receipt instead</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="try">
-    <p class="kicker">Try it</p>
-    <h2>Sixty seconds to ownership.</h2>
-    <p class="lede">The identity layer is the on-ramp, and it is free. Claim a name, mail it, and watch the agent answer.</p>
-    <div class="steps">
-      <div class="step">
-        <h3>Claim a name</h3>
-        <p>Pick <code>yourname</code> and take <code>yourname@ngari.ai</code>. No card. First act of ownership.</p>
-      </div>
-      <div class="step">
-        <h3>Send one message</h3>
-        <p>The agent answers in-thread and summarises. Twenty messages a month on the free belt; upgrade when it earns it.</p>
-      </div>
-      <div class="step">
-        <h3>Move to your metal</h3>
-        <p>When the work can&rsquo;t leave the building, run the same model on a box you own — air-gapped, attested, signed.</p>
+        <div class="cost"><div class="v">$60&ndash;80</div><div class="d">per frontier run on chip-design verification â€” a workload that cannot leave the building</div></div>
+        <div class="cost"><div class="v">18 mo</div><div class="d">offline on a real utility island â€” the grid goes down, the work must not</div></div>
+        <div class="cost"><div class="v">0 bytes</div><div class="d">a vendor will promise, in writing, in court â€” which is why we hand them a receipt instead</div></div>
       </div>
     </div>
   </section>
@@ -304,7 +388,7 @@
     <h2>The ID is the door. The receipt is why anyone believes it.</h2>
     <p>Own your frontier: a model resident in 1.4&nbsp;GiB at 3.75 bits per weight, answering unplugged. Start with the name.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="https://ngari.ai/?from=tech-close">Claim your name — free</a>
+      <a class="btn btn-primary" href="https://ngari.ai/?from=tech-close">Claim your name â€” free</a>
       <a class="btn btn-ghost" href="https://ngari.ai/research/frontier/paper">Read the paper</a>
     </div>
   </div>
@@ -331,9 +415,182 @@
     </div>
     <p class="copyline">&copy; 2026 NGARi, Inc. &middot; Bison Venture Partners LLC dba NGARi &middot; AI you own. Completely.</p>
     <p class="copyline">Not affiliated with any government agency. NGARi sells hardware and software; it does not provide legal, medical, or financial advice.</p>
-    <p class="note">ngari.tech is a NGARi product domain. The live app and claim flow run at ngari.ai.</p>
+    <p class="note">ngari.tech is a NGARi product domain. This claim demo runs on NGARi hardware; the production app lives at ngari.ai.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  // Same-origin in production (api.ngari.ai), the box's port in local development.
+  var local = /^(127\.0\.0\.1|localhost|0\.0\.0\.0)$/.test(location.hostname);
+  var API = local ? "http://127.0.0.1:8101" : "https://demo-api.ngari.ai";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nameEl = $("name-field"), emailEl = $("email-field"), statusEl = $("status");
+  var claimBtn = $("claim-btn"), claimView = $("claim-view"), chatView = $("chat-view");
+  var addrEl = $("addr"), threadEl = $("thread"), composer = $("composer");
+  var msgEl = $("msg-field"), sendBtn = $("send-btn"), resetBtn = $("reset");
+
+  var address = null, busy = false, timer = null, seq = 0;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function shortHash(h) {
+    return h ? h.slice(0, 8) + "\u2026" + h.slice(-4) : "";
+  }
+  function clean(v) {
+    return String(v || "").trim().toLowerCase()
+      .replace(/^@/, "").replace(/@ngari\.tech$/, "").replace(/[^a-z0-9._-]/g, "");
+  }
+  function setStatus(text, cls) {
+    statusEl.textContent = text || "";
+    statusEl.className = "claim-status" + (cls ? " " + cls : "");
+  }
+
+  function bubble(role, content, receipt) {
+    var el = document.createElement("div");
+    el.className = "msg " + role;
+    el.innerHTML = '<span class="who">' + (role === "user" ? "you" : "agent") + "</span>" +
+      esc(content) +
+      (receipt ? '<span class="rc">receipt <b>' + shortHash(receipt) + "</b> &middot; sha-256</span>" : "");
+    threadEl.appendChild(el);
+    threadEl.scrollTop = threadEl.scrollHeight;
+    return el;
+  }
+
+  function typing() {
+    var el = document.createElement("div");
+    el.className = "msg agent typing";
+    el.innerHTML = "<i></i><i></i><i></i>";
+    threadEl.appendChild(el);
+    threadEl.scrollTop = threadEl.scrollHeight;
+    return el;
+  }
+
+  async function loadThread() {
+    try {
+      var r = await fetch(API + "/api/thread?address=" + encodeURIComponent(address));
+      if (!r.ok) return false;
+      var d = await r.json();
+      threadEl.innerHTML = "";
+      (d.messages || []).forEach(function (m) {
+        if (m.role === "system") return;
+        bubble(m.role === "user" ? "user" : "agent", m.content,
+               m.role === "assistant" ? m.receipt : null);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function openChat(addr) {
+    address = addr;
+    claimView.hidden = true;
+    chatView.hidden = false;
+    addrEl.textContent = addr;
+    localStorage.setItem("ngari.tech.address", addr);
+    var ok = await loadThread();
+    if (!ok) { forget(); return; }
+    setTimeout(function () { msgEl.focus(); }, 150);
+  }
+
+  function forget() {
+    localStorage.removeItem("ngari.tech.address");
+    localStorage.removeItem("ngari.tech.email");
+    address = null;
+    threadEl.innerHTML = "";
+    chatView.hidden = true;
+    claimView.hidden = false;
+    nameEl.value = "";
+    emailEl.value = "";
+    setStatus("");
+  }
+
+  nameEl.addEventListener("input", function () {
+    var n = clean(nameEl.value);
+    if (nameEl.value !== n) nameEl.value = n;
+    clearTimeout(timer);
+    seq++;
+    if (n.length < 2) { setStatus(""); return; }
+    setStatus("checking\u2026");
+    var mine = seq;
+    timer = setTimeout(async function () {
+      try {
+        var r = await fetch(API + "/api/available?name=" + encodeURIComponent(n));
+        var d = await r.json();
+        if (mine !== seq) return;
+        if (d.available) setStatus(n + "@ngari.tech is available", "ok");
+        else setStatus(d.message || "Not available \u2014 try another.", "no");
+      } catch (e) {
+        if (mine === seq) setStatus("Demo service unreachable.", "no");
+      }
+    }, 300);
+  });
+
+  claimBtn.addEventListener("click", async function () {
+    var name = clean(nameEl.value), email = emailEl.value.trim();
+    if (!name) { setStatus("Pick a name first.", "no"); nameEl.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setStatus("Add your email \u2014 it binds the name to you.", "no"); emailEl.focus(); return;
+    }
+    var label = claimBtn.textContent;
+    claimBtn.disabled = true;
+    claimBtn.textContent = "Claiming\u2026";
+    try {
+      var r = await fetch(API + "/api/claim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, email: email })
+      });
+      var d = await r.json();
+      if (!r.ok) throw new Error(d.detail || "Could not claim that name.");
+      localStorage.setItem("ngari.tech.email", email);
+      openChat(d.address);
+    } catch (e) {
+      setStatus(e.message || "Could not claim that name.", "no");
+    } finally {
+      claimBtn.disabled = false;
+      claimBtn.textContent = label;
+    }
+  });
+
+  composer.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var text = msgEl.value.trim();
+    if (!text || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    msgEl.value = "";
+    bubble("user", text, null);
+    var pending = typing();
+    try {
+      var r = await fetch(API + "/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ address: address, message: text })
+      });
+      var d = await r.json();
+      pending.remove();
+      if (!r.ok) throw new Error(d.detail || "The agent did not answer.");
+      bubble("agent", d.reply, d.receipt);
+    } catch (e) {
+      pending.remove();
+      bubble("agent", "I could not answer that: " + (e.message || "unknown error"), null);
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      msgEl.focus();
+    }
+  });
+
+  resetBtn.addEventListener("click", function () { forget(); nameEl.focus(); });
+
+  var saved = localStorage.getItem("ngari.tech.address");
+  if (saved) { openChat(saved); }
+})();
+</script>
 
 </body>
 </html>
