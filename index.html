@@ -71,10 +71,18 @@
 
   /* ---------- hero ---------- */
   .hero{padding:clamp(56px,9vw,104px) 0 clamp(36px,5vw,56px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+  @media(min-width:1040px){
+    .hero-grid{grid-template-columns:minmax(0,1fr) 400px;gap:52px;align-items:start}
+    .hero-side{padding-top:12px}
+  }
   .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;letter-spacing:.10em;text-transform:uppercase;color:var(--fg-55);background:rgba(255,255,255,.02)}
   .eyebrow b{color:var(--fg);font-weight:650;letter-spacing:.10em}
-  .hero h1{margin:26px 0 0;font-size:clamp(52px,9.4vw,104px);letter-spacing:-.05em;line-height:.92}
+  .hero h1{margin:26px 0 0;font-size:clamp(50px,7.4vw,92px);letter-spacing:-.05em;line-height:.94}
   .hero h1 .own{color:var(--accent);position:relative;white-space:nowrap}
+  /* The full stop is drawn, not typed: a font's period width and shape vary by family
+     (some geometric faces ship a square dot), and this one is 104px wide on the fold. */
+  .hero h1 .fullstop{display:inline-block;width:.105em;height:.105em;border-radius:50%;background:var(--fg);margin-left:.05em;vertical-align:0}
   .hero .sub{margin:24px 0 0;max-width:660px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.6;color:var(--fg-70);text-wrap:pretty}
   .hero .sub strong{color:var(--fg);font-weight:640}
   .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
@@ -177,25 +185,32 @@
 <main class="wrap">
 
   <section class="hero" style="padding-top:clamp(56px,9vw,104px)">
-    <p class="eyebrow"><b>PRE-SEED</b> &middot; 2026 &middot; shipping</p>
-    <h1>AI you <span class="own">own</span>.</h1>
-    <p class="sub">The cloud rents you intelligence by the token. NGARi sells the <strong>artefact</strong>: a box that runs your models on your own power, an address that is yours at <strong>name@ngari.ai</strong>, and an operating system that signs what the machine did — so a stranger can check the receipt without trusting you.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="https://ngari.ai/?from=tech">Claim your name — free</a>
-      <a class="btn btn-ghost" href="https://ngari.ai/hardware.html">See the hardware</a>
-    </div>
-    <p class="fine">No card required &middot; 20 messages a month &middot; run it on your own box when you are ready</p>
-
-    <div class="receipt" role="img" aria-label="Example signed receipt: artefact report.pdf, SHA-256 9f2c…c41a, signed 2026-12-08T11:04Z, egress 0 bytes, verdict verified in browser">
-      <div class="receipt-top"><span class="led"></span>receipt&nbsp;&middot;&nbsp;signed in place <span class="ok">verified</span></div>
-      <div class="receipt-body">
-        <div class="row"><span class="k">artefact</span><span class="v">report.pdf</span></div>
-        <div class="row"><span class="k">sha-256</span><span class="v">9f2c8b41e07a&hellip;c41a</span></div>
-        <div class="row"><span class="k">signed at</span><span class="v">2026-12-08T11:04:22Z</span></div>
-        <div class="row"><span class="k">egress</span><span class="v">0 bytes</span></div>
-        <div class="row"><span class="k">verdict</span><span class="v g">re-hashed in browser</span></div>
+   <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><b>PRE-SEED</b> &middot; 2026 &middot; shipping</p>
+      <h1 aria-label="AI you own.">AI you <span class="own">own</span><span class="fullstop" aria-hidden="true"></span></h1>
+      <p class="sub">The cloud rents you intelligence by the token. NGARi sells the <strong>artefact</strong>: a box that runs your models on your own power, an address that is yours at <strong>name@ngari.ai</strong>, and an operating system that signs what the machine did — so a stranger can check the receipt without trusting you.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="https://ngari.ai/?from=tech">Claim your name — free</a>
+        <a class="btn btn-ghost" href="https://ngari.ai/hardware.html">See the hardware</a>
       </div>
+      <p class="fine">No card required &middot; 20 messages a month &middot; run it on your own box when you are ready</p>
     </div>
+
+    <div class="hero-side">
+      <div class="receipt" role="img" aria-label="Example signed receipt: artefact report.pdf, SHA-256 9f2c…c41a, signed 2026-12-08T11:04Z, egress 0 bytes, verdict verified in browser">
+        <div class="receipt-top"><span class="led"></span>receipt&nbsp;&middot;&nbsp;signed in place <span class="ok">verified</span></div>
+        <div class="receipt-body">
+          <div class="row"><span class="k">artefact</span><span class="v">report.pdf</span></div>
+          <div class="row"><span class="k">sha-256</span><span class="v">9f2c8b41e07a&hellip;c41a</span></div>
+          <div class="row"><span class="k">signed at</span><span class="v">2026-12-08T11:04:22Z</span></div>
+          <div class="row"><span class="k">egress</span><span class="v">0 bytes</span></div>
+          <div class="row"><span class="k">verdict</span><span class="v g">re-hashed in browser</span></div>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:12px">Every run leaves one. The viewer re-hashes it; nothing else has to be trusted.</p>
+    </div>
+   </div>
 
     <div class="stats">
       <div class="stat"><div class="n">17</div><div class="l">paid identities, 6 this week</div></div>
