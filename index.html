@@ -169,29 +169,29 @@
   .demo-shell{margin-top:24px;border:1px solid var(--line-2);border-radius:18px;
     background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
     box-shadow:0 40px 90px -60px rgba(0,0,0,.9);overflow:hidden}
-  .claim-card{padding:clamp(18px,2.2vw,26px)}
+  .claim-card{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;align-items:center;text-align:center}
   .claim-label{display:block;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;
     color:var(--fg-40);margin:0 0 6px}
-  .claim-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .claim-field{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:2px;padding:0 14px;height:48px;
+  .claim-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%}
+  .claim-field{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:1px;padding:0 16px;height:48px;
     border:1px solid var(--line-2);border-radius:12px;background:rgba(0,0,0,.38);
     transition:border-color .15s ease,box-shadow .15s ease}
   .claim-field:focus-within{border-color:rgba(111,155,255,.62);box-shadow:0 0 0 4px var(--accent-soft)}
-  .claim-field input{flex:1 1 0;width:100%;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:16px}
+  .claim-field input{flex:0 0 auto;width:9ch;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:16px;text-align:left}
   .claim-field input::placeholder{color:rgba(233,237,246,.28)}
   .claim-field .suffix{font-family:var(--mono);font-size:14px;color:var(--fg-40);white-space:nowrap}
   .claim-status{margin:5px 0 0;font-size:11.5px;min-height:12px;line-height:1.35;color:var(--fg-40);font-family:var(--mono)}
   .claim-status.ok{color:var(--green)}
   .claim-status.no{color:var(--amber)}
-  .claim-row .email-input{flex:1 1 220px;min-width:0;height:48px;padding:0 14px;
+  .claim-row .email-input{flex:0 1 280px;width:280px;min-width:0;height:48px;padding:0 14px;
     border:1px solid var(--line-2);border-radius:12px;background:rgba(0,0,0,.38);
     color:var(--fg);font:inherit;font-size:15px;outline:0;transition:border-color .15s ease,box-shadow .15s ease}
   .claim-row .email-input:focus{border-color:rgba(111,155,255,.62);box-shadow:0 0 0 4px var(--accent-soft)}
   .claim-row .email-input::placeholder{color:rgba(233,237,246,.26)}
   .claim-row .btn{margin:0;height:48px;min-height:48px;padding:0 22px;flex:0 0 auto}
-  .email-block{margin-top:10px}
-  @media(max-width:560px){.claim-row .btn{flex:1 1 100%}}
-  .demo-fine{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--fg-40)}
+  .email-block{margin-top:14px;width:100%;display:flex;flex-direction:column;align-items:center}
+  @media(max-width:560px){.claim-row .btn{flex:1 1 100%}.claim-row .email-input{flex:1 1 100%;width:100%}}
+  .demo-fine{margin:10px auto 0;max-width:560px;font-size:11.5px;line-height:1.45;color:var(--fg-40)}
   .demo-fine code{font-family:var(--mono);font-size:11px;color:var(--fg-55)}
 
   .chat-pane{display:flex;flex-direction:column}
@@ -317,9 +317,8 @@
             <button class="btn btn-primary" id="claim-btn" type="button">Claim your name — free</button>
           </div>
         </div>
-        <p class="demo-fine">No card, nothing charged. Mail sent to your address is answered here —
-          the agent drafts the reply and it lands on this thread. Outbound sending stays off until the
-          domain's own mail hosting is configured.</p>
+        <p class="demo-fine">No card, nothing charged. Mail sent here is answered by the agent; outbound
+          sending stays off until the domain's own mail hosting is configured.</p>
       </div>
 
       <div class="chat-pane" id="chat-view" hidden>
@@ -536,6 +535,7 @@
     chatView.hidden = true;
     claimView.hidden = false;
     nameEl.value = "";
+    nameEl.style.width = "9ch";
     emailEl.value = "";
     setStatus("");
   }
@@ -543,6 +543,9 @@
   nameEl.addEventListener("input", function () {
     var n = clean(nameEl.value);
     if (nameEl.value !== n) nameEl.value = n;
+    // The pill fits its own content: the address reads as one string, not a field with a
+    // suffix parked at the far edge. Width tracks the longest of the placeholder or the name.
+    nameEl.style.width = (Math.max(n.length, 8) + 1) + "ch";
     clearTimeout(timer);
     seq++;
     if (n.length < 2) { setStatus(""); return; }
