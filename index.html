@@ -87,7 +87,7 @@
   .hero .sub{margin:24px 0 0;max-width:660px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.6;color:var(--fg-70);text-wrap:pretty}
   .hero .sub strong{color:var(--fg);font-weight:640}
   .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
-  .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:650;border:1px solid transparent;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:650;border:1px solid transparent;transition:transform .12s ease,background .15s ease,border-color .15s ease}
   .btn:hover{transform:translateY(-1px)}
   .btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 30px -10px rgba(111,155,255,.75)}
   .btn-primary:hover{background:#82a8ff}
@@ -169,7 +169,29 @@
   .demo-shell{margin-top:24px;border:1px solid var(--line-2);border-radius:18px;
     background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
     box-shadow:0 40px 90px -60px rgba(0,0,0,.9);overflow:hidden}
-  .claim-card{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .claim-card{padding:clamp(20px,2.4vw,32px);display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);
+    gap:clamp(24px,4.5vw,60px);align-items:center;text-align:left}
+  .claim-form{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:440px}
+  .claim-form .claim-row{justify-content:flex-start}
+  .claim-form .email-block{align-items:stretch;text-align:left}
+  .claim-form .claim-row.stack{flex-direction:column;align-items:stretch;gap:10px}
+  .claim-form .claim-row.stack .email-input{flex:1 1 auto;width:100%}
+  .claim-form .claim-row.stack .btn{width:100%}
+  .claim-aside{padding-left:clamp(0px,1.6vw,28px);border-left:1px solid var(--line);max-width:470px}
+  .aside-kicker{margin:0 0 14px;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;
+    color:var(--accent);font-weight:650}
+  .aside-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px}
+  .aside-list li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.5;color:var(--fg-55)}
+  .aside-list li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;
+    border-radius:50%;background:rgba(111,155,255,.7)}
+  .aside-note{margin:18px 0 0;font-family:var(--mono);font-size:10.5px;color:var(--fg-40);letter-spacing:.02em}
+  @media(max-width:900px){
+    .claim-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .claim-form{align-items:center;text-align:center}
+    .claim-form .claim-row{justify-content:center}
+    .claim-form .email-block{align-items:center;text-align:center}
+    .claim-aside{display:none}
+  }
   .claim-label{display:block;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;
     color:var(--fg-40);margin:0 0 6px}
   .claim-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%}
@@ -300,25 +322,40 @@
 
     <div class="demo-shell" id="demo">
       <div class="claim-card" id="claim-view">
-        <label class="claim-label" for="name-field">Pick your name</label>
-        <div class="claim-row">
-          <div class="claim-field">
-            <input id="name-field" type="text" inputmode="text" autocomplete="off" autocapitalize="none"
-                   spellcheck="false" placeholder="yourname" maxlength="32" aria-label="Choose your name">
-            <span class="suffix" aria-hidden="true">@ngari.tech</span>
-          </div>
-        </div>
-        <p class="claim-status" id="status" role="status" aria-live="polite"></p>
-        <div class="email-block">
-          <label class="claim-label" for="email-field">Your email</label>
+        <div class="claim-form">
+          <label class="claim-label" for="name-field">Pick your name</label>
           <div class="claim-row">
-            <input class="email-input" id="email-field" type="email" autocomplete="email"
-                   placeholder="you@yourdomain.com" aria-label="Your email address">
-            <button class="btn btn-primary" id="claim-btn" type="button">Claim your name — free</button>
+            <div class="claim-field">
+              <input id="name-field" type="text" inputmode="text" autocomplete="off" autocapitalize="none"
+                     spellcheck="false" placeholder="yourname" maxlength="32" aria-label="Choose your name">
+              <span class="suffix" aria-hidden="true">@ngari.tech</span>
+            </div>
           </div>
+          <p class="claim-status" id="status" role="status" aria-live="polite"></p>
+          <div class="email-block">
+            <label class="claim-label" for="email-field">Your email</label>
+            <div class="claim-row stack">
+              <input class="email-input" id="email-field" type="email" autocomplete="email"
+                     placeholder="you@yourdomain.com" aria-label="Your email address">
+              <button class="btn btn-primary" id="claim-btn" type="button">Claim your name — free</button>
+            </div>
+          </div>
+          <p class="demo-fine">No card, nothing charged. Mail sent here is answered by the agent; outbound
+            sending stays off until the domain's own mail hosting is configured.</p>
         </div>
-        <p class="demo-fine">No card, nothing charged. Mail sent here is answered by the agent; outbound
-          sending stays off until the domain's own mail hosting is configured.</p>
+
+        <aside class="claim-aside">
+          <p class="aside-kicker">What happens when you claim</p>
+          <ul class="aside-list">
+            <li>The name is reserved by the same engine that runs <strong>ngari.ai</strong> — its
+              reserved-name and offensive-name lists included.</li>
+            <li>You land in a thread with the agent for that address, running on this box —
+              not a cloud API.</li>
+            <li>Mail sent to it is answered there, and every agent reply carries a SHA-256
+              receipt you can re-hash.</li>
+          </ul>
+          <p class="aside-note">free · 20 messages a month · no card</p>
+        </aside>
       </div>
 
       <div class="chat-pane" id="chat-view" hidden>
