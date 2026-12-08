@@ -209,6 +209,13 @@
   .msg .rc{display:block;margin-top:9px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.09);
     font-family:var(--mono);font-size:10px;color:rgba(94,224,160,.72);letter-spacing:.02em}
   .msg .rc b{font-weight:400;color:rgba(94,224,160,.95)}
+  .msg.mail{border-color:rgba(111,155,255,.26);background:rgba(111,155,255,.055)}
+  .msg .mail-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px;
+    padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.10);
+    font-family:var(--mono);font-size:10.5px;color:var(--fg-40)}
+  .msg .mail-head b{color:var(--accent);font-weight:600;letter-spacing:.09em;font-size:9.5px;
+    text-transform:uppercase}
+  .msg .mail-head .sub{color:var(--fg-55)}
   .composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.28)}
   .composer input{flex:1;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;
     background:rgba(0,0,0,.32);color:var(--fg);font:inherit;font-size:14.5px;outline:0}
@@ -450,11 +457,30 @@
     statusEl.className = "claim-status" + (cls ? " " + cls : "");
   }
 
-  function bubble(role, content, receipt) {
+  // An inbound mail turn arrives as "From: …\nSubject: …\n\nbody" — show it as mail,
+  // not as a chat bubble, so the two channels stay legible next to each other.
+  function splitMail(text) {
+    var m = String(text).match(/^From: ([^\n]*)\nSubject: ([^\n]*)\n\n([\s\S]*)$/);
+    return m ? { from: m[1], subject: m[2], body: m[3] } : null;
+  }
+
+  function bubble(role, content, receipt, channel) {
     var el = document.createElement("div");
-    el.className = "msg " + role;
-    el.innerHTML = '<span class="who">' + (role === "user" ? "you" : "agent") + "</span>" +
-      esc(content) +
+    var mail = channel === "mail" ? splitMail(content) : null;
+    el.className = "msg " + role + (mail ? " mail" : "");
+    var head, body;
+    if (mail) {
+      head = '<span class="mail-head"><b>mail</b> ' + esc(mail.from || "unknown") +
+        ' <span class="sub">&middot; ' + esc(mail.subject || "(no subject)") + "</span></span>";
+      body = esc(mail.body);
+    } else if (channel === "mail" && role === "agent") {
+      head = '<span class="mail-head"><b>draft reply</b></span>';
+      body = esc(content);
+    } else {
+      head = '<span class="who">' + (role === "user" ? "you" : "agent") + "</span>";
+      body = esc(content);
+    }
+    el.innerHTML = head + body +
       (receipt ? '<span class="rc">receipt <b>' + shortHash(receipt) + "</b> &middot; sha-256</span>" : "");
     threadEl.appendChild(el);
     threadEl.scrollTop = threadEl.scrollHeight;
@@ -479,7 +505,7 @@
       (d.messages || []).forEach(function (m) {
         if (m.role === "system") return;
         bubble(m.role === "user" ? "user" : "agent", m.content,
-               m.role === "assistant" ? m.receipt : null);
+               m.role === "assistant" ? m.receipt : null, m.channel);
       });
       return true;
     } catch (e) { return false; }
